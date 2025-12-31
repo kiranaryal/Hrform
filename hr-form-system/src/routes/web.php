@@ -33,4 +33,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('/admin/forms/{id}/import', [FormSubmissionWebController::class,'import'])
         ->middleware('permission:import_forms');
+
+    Route::get('/admin/forms/{id}/template', [FormSubmissionWebController::class,'downloadTemplate'])
+    ->middleware('permission:import_forms');
+
 });

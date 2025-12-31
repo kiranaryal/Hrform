@@ -22,12 +22,19 @@
             <td>{{ $form->title }}</td>
             <td>
                 <a href="/forms/{{ $form->id }}" class="btn btn-sm btn-secondary">View</a>
+
+                <a href="/admin/forms/{{ $form->id }}/template" class="btn btn-sm btn-secondary">
+                    Download Template
+                </a>
+
                 <a href="/admin/forms/{{ $form->id }}/export" class="btn btn-sm btn-success">
                     Export Excel
                 </a>
+
                 <a href="/admin/forms/{{ $form->id }}/import" class="btn btn-sm btn-warning">
                     Import Excel
                 </a>
+                
             </td>
         </tr>
         @endforeach

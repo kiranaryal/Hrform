@@ -7,6 +7,8 @@ use App\Exports\FormSubmissionExport;
 use App\Imports\FormSubmissionImport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
+use App\Exports\FormTemplateExcelExport;
+
 
 class FormSubmissionWebController extends Controller
 {
@@ -23,19 +25,28 @@ class FormSubmissionWebController extends Controller
         return view('admin.form-import', compact('id'));
     }
 
- public function import(Request $request, $id)
-{
-    $request->validate([
-        'file' => 'required|file|mimes:xlsx,xls'
-    ]);
 
-    try {
-        Excel::import(new FormSubmissionImport($id), $request->file('file'));
-    } catch (\Throwable $e) {
-        return back()->withErrors(['file' => $e->getMessage()]);
+    public function downloadTemplate($id)
+    {
+        return Excel::download(
+            new FormTemplateExcelExport($id),
+            'form_'.$id.'_template.xlsx'
+        );
     }
 
-    return back();
-}
+    public function import(Request $request, $id)
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls'
+        ]);
+
+        try {
+            Excel::import(new FormSubmissionImport($id), $request->file('file'));
+        } catch (\Throwable $e) {
+            return back()->withErrors(['file' => $e->getMessage()]);
+        }
+
+        return back();
+    }
 
 }
