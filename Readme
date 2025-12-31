@@ -1,0 +1,132 @@
+** Example Excel File is available to download inside the app   **
+
+
+Dynamic HR Form Template System
+
+
+Setup Instructions
+
+Clone the repository
+Install dependencies using composer
+Copy the environment file and generate the application key
+Run database migrations and seeders
+Start the development server
+
+alternatively the Docker Setup also readily available
+
+After setup, the system is ready to use with the seeded users.
+
+-------------------------------------------------------------------------
+
+
+This project is a simple HR form management system built using Laravel 12. It allows Admin and HR users to create dynamic forms, employees to submit responses, and HR/Admin to manage submissions using Excel import and export.
+
+Technology Used
+
+Laravel 12
+PHP 8.3
+MySQL
+Bootstrap 5 (CDN)
+JWT Authentication for APIs
+Laravel session-based authentication for web
+Spatie Roles and Permissions
+Maatwebsite Excel
+
+
+
+-----------------------------------------------------------------------------
+
+User Roles
+
+Admin
+Admin has full access to the system. Admin can create forms, view all submissions, import and export Excel files, and manage everything.
+
+HR
+HR can create forms, view submissions, and import or export Excel files.
+
+Employee
+Employees can view forms and submit form responses.
+
+Login
+
+Login page URL
+/login
+
+
+--------------------------------------------------------------------------------------
+
+Seeded demo users
+
+Admin
+Email: admin@example.com
+Password: password
+
+HR
+Email: hr@example.com
+Password: password
+
+Employee
+Email: employee@example.com
+Password: password
+
+------------------------------------------------------------------------------------------
+
+Pages Overview
+
+Forms List Page
+URL: /admin/forms
+
+This page shows all available forms. From here Admin or HR can view form submissions, export submissions to Excel, download the Excel template, and import filled Excel files.
+
+Create Form Page
+URL: /admin/forms/create
+
+This page is used to create dynamic forms. Form fields are defined here and stored as a JSON schema. The same schema is used for rendering forms, validating input, and handling Excel import and export.
+
+Form Submissions Page
+URL: /forms/{id}
+
+This page displays submitted data in a table format. Table columns are generated dynamically based on the form schema, and each row represents one submission.
+
+Employee Form Submission Page
+URL: /forms/{id}
+
+Employees see the form rendered dynamically and can submit their responses. Submitted data is stored in JSON format based on the form schema.
+
+Excel Features
+
+Download Excel Template
+
+Each form has a download template option. This generates an Excel file with column headers that exactly match the form schema. This template must be used for imports.
+
+Import Submissions from Excel
+
+Excel files can be uploaded to import submissions. Column headers must match the template exactly. Each row is validated, and the entire import runs inside a database transaction. If any error occurs, all changes are rolled back.
+
+Export Submissions to Excel
+
+All submissions for a form can be exported to Excel. The exported file follows the same column order as defined in the form schema.
+
+Authentication
+
+Web authentication uses Laravel session-based login with role and permission checks on routes and UI elements.
+
+API authentication uses JWT tokens with role-based permissions applied to API endpoints.
+
+Permissions Used
+
+create_forms
+view_forms
+submit_forms
+import_forms
+export_forms
+
+Database Structure
+
+users
+roles
+permissions
+form_templates
+form_submissions
+
+
